@@ -1,0 +1,29 @@
+# Environment and OS files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# WRDS-licensed or large data: never commit
+data/
+cache/
+cache.zip
+*.parquet
+*.duckdb
+
+# Private or superseded material (kept locally only)
+archive/
+share/
+*.zip
+notebooks/financial/fin_00_local_data_prep.ipynb
+docs/reference/
+
+# Symlinks into data/, cache/ and output/
+notebooks/reference/cache
+notebooks/reference/data
+notebooks/reference/output
+notebooks/form4/notebook2_outputs
+
+# Teammate's separate GitHub repo
+mads-capstone-multifactor-ml/
