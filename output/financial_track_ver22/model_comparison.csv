@@ -1,0 +1,2 @@
+period,months,mean_ic_lgbm,mean_ic_xgb,mean_ic_diff_xgb_minus_lgbm,diff_t_nw,share_months_xgb_better,mean_score_rank_corr,mean_top50_overlap
+validation,138,0.07112233050904096,0.0712311481711761,0.00010881766213515923,0.09770233710223239,0.4492753623188406,0.9406472254382537,0.6276388888888889
