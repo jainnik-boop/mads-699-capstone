@@ -1,0 +1,91 @@
+column,group,role,source,unit,dtype,coverage_pct,min,max,definition
+permno,Keys and dates,Key / descriptor,FIN_02,id,int64,100.0,,,"CRSP permanent security identifier. With `month`, the unique key of each row."
+date,Keys and dates,Key / descriptor,FIN_02,date,datetime64[ns],100.0,,,Calendar month-end of the formation month.
+permco,CRSP market data,Key / descriptor,CRSP,id,Int64,100.0,,,CRSP permanent company identifier; one share class is kept per company.
+ret,CRSP market data,Key / descriptor,CRSP,decimal,Float64,100.0,-0.8863,16.2505,Stock total return in the formation month.
+prc,CRSP market data,Key / descriptor,CRSP,USD,Float64,100.0,3.0,634440.0,Closing price at formation.
+shrout,CRSP market data,Key / descriptor,CRSP,thousand shares,Int64,100.0,207.0,29206400.0,Shares outstanding.
+vol,CRSP market data,Key / descriptor,CRSP,shares,Float64,100.0,8160.0,22798732177.0,Trading volume in the formation month.
+primaryexch,CRSP market data,Key / descriptor,CRSP,code,string,100.0,,,"Primary exchange (N = NYSE, Q = Nasdaq, A = NYSE American)."
+is_common_listed,CRSP market data,Key / descriptor,CRSP,flag,int8,100.0,1.0,1.0,Security is listed common equity.
+month_market_close,Keys and dates,Key / descriptor,FIN_02,date,datetime64[ns],100.0,,,Last market session of the calendar month in the CRSP market calendar.
+formation_close,Keys and dates,Key / descriptor,FIN_02,date,datetime64[ns],100.0,,,Actual last trading session of the formation month; the point-in-time cutoff for every feature.
+mktcap_class,CRSP market data,Key / descriptor,FIN_02,USD millions,Float64,100.0,15.184,5114021.94,Market value of the selected share class.
+me_firm,CRSP market data,Key / descriptor,FIN_02,USD millions,Float64,100.0,15.184,5114021.94,"Company market value: sum of positive class market values, used to rank size."
+mktcap,CRSP market data,Key / descriptor,FIN_02,USD millions,Float64,100.0,15.184,5114021.94,Market capitalization used in the panel (equals the company value for ranking).
+monthly_dollar_volume,CRSP market data,Key / descriptor,FIN_02,USD,Float64,100.0,2805084.0,1371327886676.46,Price x volume over the formation month.
+median_dollar_volume_60d,Universe and beta,Key / descriptor,FIN_02,USD,float64,100.0,2000001.5,42029321086.02,Median daily dollar volume over the last 60 sessions; must be at least $2M.
+liquidity_obs_60d,Universe and beta,Key / descriptor,FIN_02,count,int64,100.0,1.0,60.0,Valid daily observations in the 60-session liquidity window.
+beta_target,Universe and beta,Key / descriptor,FIN_02,ratio,float64,97.4,-5.5107,9.3751,CAPM beta from daily excess returns over 252 sessions through formation (at least 180 valid days). Used in the alpha target.
+beta_obs_252d,Universe and beta,Key / descriptor,FIN_02,count,int64,100.0,0.0,252.0,Valid paired daily observations in the beta window.
+passes_price,Universe and beta,Key / descriptor,FIN_02,flag,boolean,100.0,,,Closing price at least $3.
+passes_liquidity,Universe and beta,Key / descriptor,FIN_02,flag,bool,100.0,,,Median 60-day dollar volume at least $2M.
+size_rank,Universe and beta,Key / descriptor,FIN_02,rank,int64,100.0,1.0,2000.0,"Rank by company market value within the month (1 = largest); up to 2,000 kept."
+size_bucket,Universe and beta,Key / descriptor,FIN_02,bucket,int64,100.0,0.0,4.0,"Size group derived from `size_rank`, used for peer ranking."
+beta_short_history,Universe and beta,Key / descriptor,FIN_02,flag,bool,100.0,,,Fewer than 252 sessions of history available for beta.
+beta_below_180_obs,Universe and beta,Key / descriptor,FIN_02,flag,bool,100.0,,,"Fewer than 180 valid observations, so beta (and alpha) is missing."
+gvkey,Identifiers and industry,Key / descriptor,FIN_02,id,string,99.9,,,Compustat company key from the CRSP-Compustat (CCM) link active at formation.
+linkprim,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.9,,,"CCM link primacy (P = primary, C = primary chosen by CRSP)."
+linktype,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.9,,,"CCM link type (LC, LU and similar = reliable links)."
+ticker,Identifiers and industry,Key / descriptor,FIN_02,text,string,100.0,,,Ticker effective at formation.
+company,Identifiers and industry,Key / descriptor,FIN_02,text,string,100.0,,,Company name effective at formation.
+cusip,Identifiers and industry,Key / descriptor,FIN_02,id,string,100.0,,,CUSIP effective at formation (8 characters).
+gsubind,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,GICS sub-industry (8 digits) from point-in-time Compustat history.
+gsector,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,GICS sector (first 2 digits of `gsubind`).
+ggroup,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,GICS industry group (first 4 digits).
+gind,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,GICS industry (first 6 digits).
+sector,Identifiers and industry,Key / descriptor,FIN_02,text,str,100.0,,,GICS sector name; `Unknown` when the historical classification is missing.
+is_financial,Identifiers and industry,Key / descriptor,FIN_02,flag,boolean,99.8,,,GICS sector 40 (Financials) or 60 (Real Estate).
+is_bank_lender,Identifiers and industry,Key / descriptor,FIN_02,flag,boolean,99.8,,,Banks (GICS group 4010) or consumer finance lenders (industry 402020).
+gsector_current,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,"Current (not point-in-time) GICS sector, kept for comparison only."
+ggroup_current,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,"Current GICS industry group, comparison only."
+gind_current,Identifiers and industry,Key / descriptor,FIN_02,code,string,99.8,,,"Current GICS industry, comparison only."
+delist_date,Delisting handling,Outcome diagnostics,FIN_02,date,datetime64[ns],2.3,,,CRSP delisting date when the stock exits within the label window.
+closed_exit,Delisting handling,Outcome diagnostics,FIN_02,flag,object,2.3,,,"Delisting status is a closed exit (e.g. final payment, merger)."
+delist_action,Delisting handling,Outcome diagnostics,FIN_02,code,string,2.3,,,CRSP delisting action (e.g. MER = merger).
+delist_status,Delisting handling,Outcome diagnostics,FIN_02,code,string,2.3,,,CRSP delisting status (e.g. FPAY = final payment).
+label_end,Forward returns and target,Outcome (never a predictor),FIN_02,date,datetime64[ns],100.0,,,Last date of the six-month outcome window; a label can be used in training only after this date.
+payoff_session,Delisting handling,Outcome diagnostics,FIN_02,date,datetime64[ns],2.3,,,"First market session after the delisting date, where CRSP records the payoff return."
+pre_payoff_month_return,Delisting handling,Outcome diagnostics,FIN_02,decimal,float64,0.3,-0.8466,0.5765,Stock return in the exit month before the payoff session.
+exit_stock_and_cash_return,Delisting handling,Outcome diagnostics,FIN_02,decimal,float64,2.2,-0.9968,0.5692,Exit-month return combining the stock payoff and risk-free return on proceeds.
+exit_status,Delisting handling,Outcome diagnostics,FIN_02,code,str,2.3,,,Outcome of delisting-return resolution (`measured` or the reason it failed).
+missing_delisting_return_6m,Delisting handling,Outcome diagnostics,FIN_02,flag,bool,100.0,,,Unresolved exit inside the six-month window (target left missing).
+payoff_after_label_end,Delisting handling,Outcome diagnostics,FIN_02,flag,bool,100.0,,,Delisting payoff falls after the label window ends.
+unresolved_delisting_6m,Delisting handling,Outcome diagnostics,FIN_02,flag,bool,100.0,,,Delisting return could not be resolved within six months.
+missing_cash_return_6m,Delisting handling,Outcome diagnostics,FIN_02,flag,bool,100.0,,,Risk-free return for post-exit cash is missing.
+exit_after_formation_close,Delisting handling,Outcome diagnostics,FIN_02,flag,bool,100.0,,,Exit occurs after formation (inside the holding window).
+fwd_ret_1m,Forward returns and target,Outcome (never a predictor),FIN_02,decimal,float64,99.5,-0.9968,16.2505,"Stock return in the next month (holding month). Outcome, never a feature."
+fwd_ret_6m,Forward returns and target,Outcome (never a predictor),FIN_02,decimal,float64,97.4,-0.9988,17.7795,Compounded stock return over the six months after formation. Outcome.
+mkt_6m,Forward returns and target,Outcome (never a predictor),FIN_02,decimal,float64,97.5,-0.4295,0.4328,Compounded CRSP value-weighted market return over the same six months.
+rf_6m,Forward returns and target,Outcome (never a predictor),FIN_02,decimal,float64,97.5,0.0,0.0261,Compounded risk-free return over the same six months.
+rf_1m_next,Forward returns and target,Outcome (never a predictor),FIN_02,decimal,float64,99.6,0.0,0.0046,Risk-free return in the holding month.
+alpha_6m,Forward returns and target,Outcome (never a predictor),FIN_02,decimal,float64,94.9,-1.7081,17.7719,Model target: six-month CAPM alpha = (fwd_ret_6m - rf_6m) - beta_target x (mkt_6m - rf_6m).
+missing_return_months_6m,Forward returns and target,Outcome (never a predictor),FIN_02,count,int8,100.0,0.0,6.0,Months inside the window with missing stock or post-exit cash returns.
+unobserved_months_6m,Forward returns and target,Outcome (never a predictor),FIN_02,count,int8,100.0,0.0,6.0,Months of the window beyond the end of market data.
+cash_months_6m,Forward returns and target,Outcome (never a predictor),FIN_02,count,int8,100.0,0.0,5.0,Months after a delisting in which proceeds earn the risk-free return.
+label_status,Forward returns and target,Outcome (never a predictor),FIN_02,code,str,100.0,,,"`complete` when alpha_6m is available, else the reason it is missing."
+month,Keys and dates,Key / descriptor,FIN_02,month,period[M],100.0,,,Formation month (period). Features use only information public by `formation_close` of this month.
+holding_month,Keys and dates,Key / descriptor,FIN_02,month,period[M],100.0,,,First month the portfolio built at this formation is held (formation month + 1).
+eligible,Keys and dates,Key / descriptor,FIN_02,flag,bool,100.0,,,Row passed every universe screen (always True in the merged panel).
+eps_revision_percentile_01,Financial scores (StarMine-inspired),Predictor,StarMine features notebook,0-1 percentile,float64,93.5,0.0003,0.9997,"Analyst EPS Revisions: 3-month change in FY1 consensus EPS / price, ranked monthly. Higher = stronger upward revisions."
+eq_percentile,Financial scores (StarMine-inspired),Predictor,StarMine features notebook,0-1 percentile,Float64,81.6,0.0045,0.9955,"Earnings Quality: low accruals, high free cash flow and operating return (trailing 4 quarters / assets), ranked within sector and size; nonfinancials only."
+relative_valuation_percentile_01,Financial scores (StarMine-inspired),Predictor,StarMine features notebook,0-1 percentile,Float64,97.7,0.0013,0.9987,"Relative Valuation: forward earnings yield, EBITDA/EV, FCF/EV, book/price ranked within sector. Higher = cheaper than peers."
+iv_percentile,Financial scores (StarMine-inspired),Predictor,StarMine features notebook,0-1 percentile,float64,87.3,0.0003,0.9997,"Intrinsic Valuation: residual-income value per share / price, ranked. Higher = more estimated upside."
+credit_health_pct,Financial scores (StarMine-inspired),Predictor,StarMine features notebook,0-100 percentile,float64,92.6,0.0306,99.9694,"Credit Risk: profitability, liquidity, leverage, debt service and growth (bank-specific measures for financials), ranked in peer groups. Higher = healthier."
+insider_filing_window_covered,Insider features (Form 4),Predictor,Data merge,flag,bool,100.0,,,Form 4 filing data covers this formation month; when False all insider features are missing (not zero).
+buy_event_count,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,28.0,Grouped officer/director open-market purchase events filed in the formation window (filing assigned to the first month-end close strictly after it became public).
+buy_dollar_value_usd,Insider features (Form 4),Predictor,Form 4 Notebook 05,USD,float64,98.3,0.0,349999986.32,Gross dollar value of those open-market purchase events.
+buy_owner_count,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,20.0,Distinct insiders with a open-market purchase event in the window.
+buy_prior_event_count_sum,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,777.0,Sum over active insiders of their earlier public open-market purchase events (any stock).
+buy_scored_owner_count,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,19.0,Active insiders with a historical buy skill score.
+buy_lead_skill_pct,Insider features (Form 4),Predictor,Form 4 Notebook 05,0-100 percentile,float64,3.2,0.006,99.9974,Highest buy skill percentile among active insiders: shrunk hit rate of their matured six-month buy outcomes.
+buy_second_skill_pct,Insider features (Form 4),Predictor,Form 4 Notebook 05,0-100 percentile,float64,0.7,0.0135,99.9549,Second-highest buy skill percentile from a different insider.
+buy_has_skill_score,Insider features (Form 4),Predictor,Form 4 Notebook 05,flag,boolean,98.3,,,At least one active insider has a buy skill score.
+sell_event_count,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,190.0,Grouped officer/director open-market sale events filed in the formation window (filing assigned to the first month-end close strictly after it became public).
+sell_dollar_value_usd,Insider features (Form 4),Predictor,Form 4 Notebook 05,USD,float64,98.3,0.0,8551848746.03,Gross dollar value of those open-market sale events.
+sell_owner_count,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,21.0,Distinct insiders with a open-market sale event in the window.
+sell_prior_event_count_sum,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,3741.0,Sum over active insiders of their earlier public open-market sale events (any stock).
+sell_scored_owner_count,Insider features (Form 4),Predictor,Form 4 Notebook 05,count,Int64,98.3,0.0,20.0,Active insiders with a historical sell skill score.
+sell_lead_skill_pct,Insider features (Form 4),Predictor,Form 4 Notebook 05,0-100 percentile,float64,27.6,0.0009,99.9984,Highest sell skill percentile among active insiders: shrunk hit rate of their matured six-month sell outcomes.
+sell_second_skill_pct,Insider features (Form 4),Predictor,Form 4 Notebook 05,0-100 percentile,float64,13.6,0.001,99.9938,Second-highest sell skill percentile from a different insider.
+sell_has_skill_score,Insider features (Form 4),Predictor,Form 4 Notebook 05,flag,boolean,98.3,,,At least one active insider has a sell skill score.

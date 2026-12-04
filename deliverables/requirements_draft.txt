@@ -1,0 +1,32 @@
+# Draft dependency file for the team repo (Nikhil, Dec 4). Verify against the modeling
+# and backtest notebooks by Dec 10, then copy to the repo root as requirements.txt.
+#
+# Python 3.11 or newer is required (data_merge uses hashlib.file_digest).
+# Versions for pandas, numpy and pyarrow are the ones recorded in
+# data_merge/capstone_merge_manifest.json for the reference merge run.
+
+# Data pipeline and merge
+pandas==2.2.3
+numpy==2.4.6
+pyarrow==23.0.1
+duckdb>=1.1          # Form 4 Notebook 03
+wrds>=3.2            # FIN_01, Form 4 Notebooks 03-04 (WRDS account required)
+huggingface_hub>=1.0 # Form 4 Notebook 02 (optional download of the staged Form 4 file; NB02 pins >=1.23,<2.0)
+requests>=2.31       # Form 4 Notebook 01 (SEC download)
+
+# Notebooks
+jupyterlab>=4.2
+ipykernel>=6.29      # provides IPython.display used across notebooks
+
+# Figures (deliverables/del_02_data_figures.ipynb)
+matplotlib>=3.8
+
+# Modeling and backtest: confirm once those notebooks are in the repo (draft due Dec 9)
+# scikit-learn>=1.5
+# lightgbm>=4.3
+# xgboost>=2.0
+# scipy>=1.13
+# statsmodels>=0.14
+# shap>=0.46
+
+# Not listed: google.colab (preinstalled in Colab only), and standard-library modules.
